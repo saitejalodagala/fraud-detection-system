@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FraudSentinel AI - Dual-Engine Fraud SMS & Bank Transaction Anomaly Detection</title>
+  <meta name="description" content="Next-generation financial cybersecurity platform detecting SMS smishing and bank transaction fraud via cross-channel ML and behavioral fusion.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-badge">
+          <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+          <div class="brand-text">
+            <span class="brand-title">FraudSentinel</span>
+            <span class="brand-sub">DEFENSE PLATFORM</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="soc-tab" id="nav-soc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Live SOC Telemetry</span>
+          <span class="pulse-indicator"></span>
+        </button>
+        <button class="nav-item" data-tab="sms-tab" id="nav-sms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>SMS Smishing Inspector</span>
+        </button>
+        <button class="nav-item" data-tab="txn-tab" id="nav-txn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          <span>Transaction Anomaly Hub</span>
+        </button>
+        <button class="nav-item" data-tab="fusion-tab" id="nav-fusion">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M6 9v12"/></svg>
+          <span>Kill-Chain Simulator</span>
+        </button>
+        <button class="nav-item" data-tab="metrics-tab" id="nav-metrics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>AI Performance & Rules</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="account-picker-box">
+          <label for="global-account-select">Target Customer Watchlist:</label>
+          <select id="global-account-select" class="form-select">
+            <option value="ACC-884912">Alice Jenkins (Checking)</option>
+            <option value="ACC-419023">Robert Sterling (Corporate)</option>
+            <option value="ACC-102948">Dr. Priya Patel (Premier)</option>
+          </select>
+        </div>
+        <div class="account-threat-card" id="sidebar-threat-card">
+          <div class="threat-status-row">
+            <span class="threat-dot" id="threat-indicator-dot"></span>
+            <span class="threat-label" id="threat-status-label">Account Clean</span>
+          </div>
+          <p class="threat-desc" id="threat-status-desc">No active SMS smishing window.</p>
+          <button class="btn-xs-outline" id="btn-reset-account">Reset Threat State</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Panel -->
+    <main class="main-content">
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <h1 class="page-title" id="page-title">Live SOC Telemetry & Defense Stream</h1>
+          <span class="page-subtitle" id="page-subtitle">Real-time cross-channel fraud monitoring and automated mitigation</span>
+        </div>
+        <div class="header-right">
+          <div class="live-pill">
+            <span class="ping-dot"></span>
+            <span>SYSTEM ARMED</span>
+          </div>
+          <div class="time-box">
+            <span id="current-time">00:00:00 UTC</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="content-body">
+        
+        <!-- ========================================================= -->
+        <!-- TAB 1: LIVE SOC TELEMETRY -->
+        <!-- ========================================================= -->
+        <section id="soc-tab" class="tab-pane active">
+          <!-- Top KPI Metrics -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-meta">
+                <span class="kpi-title">TOTAL EVENTS MONITORED</span>
+                <span class="kpi-badge">24H STREAM</span>
+              </div>
+              <div class="kpi-value" id="kpi-total-events">1,492</div>
+              <div class="kpi-trend positive">+14% vs baseline velocity</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-meta">
+                <span class="kpi-title">FRAUD INTERCEPT ACCURACY</span>
+                <span class="kpi-badge badge-green">F1: 0.992</span>
+              </div>
+              <div class="kpi-value">99.4%</div>
+              <div class="kpi-trend positive">Zero false-negatives on high severity</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-meta">
+                <span class="kpi-title">SMISHING LURES NEUTRALIZED</span>
+                <span class="kpi-badge badge-amber">ACTIVE NLP</span>
+              </div>
+              <div class="kpi-value" id="kpi-smishing-blocked">284</div>
+              <div class="kpi-trend">Phishing URLs & APK traps flagged</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-meta">
+                <span class="kpi-title">FRAUD VALUE PREVENTED</span>
+                <span class="kpi-badge badge-red">PROTECTED</span>
+              </div>
+              <div class="kpi-value" id="kpi-fraud-val">$348,920</div>
+              <div class="kpi-trend positive">Unauthorized transfers blocked</div>
+            </div>
+          </div>
+
+          <!-- SOC Live Control Bar & Stream -->
+          <div class="card panel-stream">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <h2>Real-Time Security Event Stream</h2>
+                <p>Live stream of incoming telecom SMS scans, card swipes, and cross-channel decisions</p>
+              </div>
+              <div class="stream-controls">
+                <button class="btn btn-secondary btn-sm" id="btn-toggle-sim">
+                  <span id="sim-icon">⏸</span> <span id="sim-btn-text">Pause Feed</span>
+                </button>
+                <button class="btn btn-primary btn-sm" id="btn-gen-event">
+                  <span>⚡ Inject Random Event</span>
+                </button>
+                <button class="btn btn-outline btn-sm" id="btn-clear-feed">Clear</button>
+              </div>
+            </div>
+
+            <div class="stream-table-wrap">
+              <table class="stream-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Channel</th>
+                    <th>Account / Holder</th>
+                    <th>Payload Details</th>
+                    <th>Risk Score</th>
+                    <th>Engine Decision</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="live-stream-tbody">
+                  <!-- Dynamically populated rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: SMS SMISHING INSPECTOR -->
+        <!-- ========================================================= -->
+        <section id="sms-tab" class="tab-pane">
+          <div class="two-col-layout">
+            <!-- Left: SMS Input & Presets -->
+            <div class="card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <h2>SMS Smishing & Phishing Scanner</h2>
+                  <p>NLP Lexical Analyzer, Urgency Metric, URL Reputation & Shortcode Heuristics</p>
+                </div>
+              </div>
+
+              <!-- Quick Presets -->
+              <div class="preset-section">
+                <label class="section-label">Quick Test Scenarios (Click to Load):</label>
+                <div class="preset-chips">
+                  <button class="chip chip-danger" data-sms-preset="kyc_block">⚠️ Bank KYC Block Phish</button>
+                  <button class="chip chip-danger" data-sms-preset="fake_otp">🚨 Fake OTP Hijacking Trap</button>
+                  <button class="chip chip-danger" data-sms-preset="apk_patch">📦 Fake Bank Security APK</button>
+                  <button class="chip chip-danger" data-sms-preset="lottery">🎁 $50k Lottery Scam</button>
+                  <button class="chip chip-danger" data-sms-preset="usps_customs">🚚 USPS Customs Fee Scam</button>
+                  <button class="chip chip-success" data-sms-preset="legit_otp">✅ Authentic Bank 2FA</button>
+                  <button class="chip chip-success" data-sms-preset="legit_debit">✅ Authentic Debit Alert</button>
+                </div>
+              </div>
+
+              <!-- SMS Form -->
+              <div class="form-group">
+                <label for="sms-sender-input">Sender Header / ID / Phone:</label>
+                <input type="text" id="sms-sender-input" class="form-input" placeholder="e.g. +1-800-432-1000 or INFO-ALERT or VM-HDFCBK" value="INFO-ALERT">
+              </div>
+
+              <div class="form-group">
+                <label for="sms-text-input">SMS Message Content:</label>
+                <textarea id="sms-text-input" class="form-textarea" rows="4" placeholder="Paste incoming SMS text here..."></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" id="btn-scan-sms">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span>Run Deep Smishing Scan</span>
+                </button>
+                <button class="btn btn-outline" id="btn-clear-sms">Clear Input</button>
+              </div>
+            </div>
+
+            <!-- Right: SMS Threat Analysis Result -->
+            <div class="card result-card" id="sms-result-panel">
+              <div class="panel-header">
+                <h2>Analysis & Threat Breakdown</h2>
+                <div id="sms-badge-wrap">
+                  <span class="status-badge badge-neutral" id="sms-risk-badge">READY TO SCAN</span>
+                </div>
+              </div>
+
+              <!-- Score Gauge Row -->
+              <div class="gauge-grid">
+                <div class="gauge-box">
+                  <div class="gauge-val" id="sms-score-val">0</div>
+                  <div class="gauge-lbl">Smishing Risk (0-100)</div>
+                </div>
+                <div class="gauge-box">
+                  <div class="gauge-val" id="sms-ml-prob">0.0%</div>
+                  <div class="gauge-lbl">ML Model Probability</div>
+                </div>
+                <div class="gauge-box">
+                  <div class="gauge-val" id="sms-heuristic-val">0</div>
+                  <div class="gauge-lbl">Heuristic Rule Score</div>
+                </div>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="meter-bar-track">
+                <div class="meter-bar-fill" id="sms-meter-fill" style="width: 0%;"></div>
+              </div>
+
+              <!-- Threat Indicators List -->
+              <div class="threat-breakdown">
+                <h3 class="sub-heading">Detected Threat Indicators:</h3>
+                <ul class="threat-list" id="sms-threat-indicators">
+                  <li class="empty-state">No scan executed yet. Select a preset or type an SMS.</li>
+                </ul>
+              </div>
+
+              <!-- Extracted URLs -->
+              <div class="url-breakdown" id="sms-url-container" style="display: none;">
+                <h3 class="sub-heading">Inspected Domain & Links:</h3>
+                <div class="url-chips" id="sms-url-chips"></div>
+              </div>
+
+              <!-- Explainability Tokens -->
+              <div class="token-breakdown" id="sms-token-container" style="display: none;">
+                <h3 class="sub-heading">High-Risk NLP Trigger N-Grams:</h3>
+                <div class="token-tags" id="sms-token-tags"></div>
+              </div>
+
+              <!-- Action Recommendation -->
+              <div class="recommendation-box" id="sms-recommendation-box">
+                <div class="rec-title">Standard Guidance:</div>
+                <div class="rec-text" id="sms-recommendation-text">Waiting for input scan...</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: TRANSACTION ANOMALY HUB -->
+        <!-- ========================================================= -->
+        <section id="txn-tab" class="tab-pane">
+          <div class="two-col-layout">
+            <!-- Left: Transaction Controls -->
+            <div class="card">
+              <div class="panel-header">
+                <div class="panel-title-wrap">
+                  <h2>Bank Transaction Anomaly Simulator</h2>
+                  <p>Adjust parameters to test baseline deviation, impossible travel, and velocity bursts</p>
+                </div>
+              </div>
+
+              <!-- Account Info Preview -->
+              <div class="account-profile-banner" id="txn-account-banner">
+                <div>
+                  <span class="banner-lbl">Selected Account:</span>
+                  <strong id="txn-acc-holder">Alice Jenkins</strong> (<span id="txn-acc-id">ACC-884912</span>)
+                </div>
+                <div>
+                  <span class="banner-lbl">Historical Spending Baseline:</span>
+                  <strong>$<span id="txn-acc-mean">85.00</span></strong> (Std: $<span id="txn-acc-std">30.00</span>)
+                </div>
+              </div>
+
+              <!-- Amount Control -->
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="txn-amount-input">Transaction Amount ($ USD):</label>
+                  <span class="slider-badge" id="txn-amount-badge">$85.00</span>
+                </div>
+                <input type="range" id="txn-amount-range" min="5" max="6000" step="5" value="85" class="form-range">
+                <input type="number" id="txn-amount-input" class="form-input mt-xs" value="85.00">
+              </div>
+
+              <!-- Category and Location Dropdowns -->
+              <div class="form-row">
+                <div class="form-group col-6">
+                  <label for="txn-category-select">Merchant Category (MCC):</label>
+                  <select id="txn-category-select" class="form-select">
+                    <option value="online_retail">Online Retail (Standard)</option>
+                    <option value="restaurant">Restaurant / Dining</option>
+                    <option value="grocery">Grocery & Supermarket</option>
+                    <option value="rideshare_transit">Transit & Rideshare</option>
+                    <option value="electronics">Electronics Store (Elevated)</option>
+                    <option value="crypto_exchange">Crypto Exchange (High Risk)</option>
+                    <option value="wire_transfer_remittance">Wire Transfer Remittance (High Risk)</option>
+                    <option value="gambling_casino">Casino & Gambling (High Risk)</option>
+                    <option value="jewelry_luxury">Luxury & Jewelry (Elevated)</option>
+                  </select>
+                </div>
+                <div class="form-group col-6">
+                  <label for="txn-dest-city">Transaction Location:</label>
+                  <select id="txn-dest-city" class="form-select">
+                    <option value="New York, USA" selected>New York, USA (Home Location)</option>
+                    <option value="Los Angeles, USA">Los Angeles, USA (3,900 km)</option>
+                    <option value="London, UK">London, UK (5,567 km)</option>
+                    <option value="Lagos, Nigeria">Lagos, Nigeria (8,500 km)</option>
+                    <option value="Tokyo, Japan">Tokyo, Japan (10,800 km)</option>
+                    <option value="Singapore">Singapore (15,300 km)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Geo Velocity / Elapsed Time -->
+              <div class="form-group">
+                <div class="slider-header">
+                  <label for="txn-time-elapsed">Time Elapsed Since Previous Swipes:</label>
+                  <span class="slider-badge" id="txn-time-badge">60 mins</span>
+                </div>
+                <input type="range" id="txn-time-elapsed" min="1" max="300" step="1" value="60" class="form-range">
+                <div class="geo-speed-indicator" id="geo-speed-banner">
+                  <span>Calculated Physical Speed:</span>
+                  <strong id="txn-speed-calc">0.0 km/h (Local)</strong>
+                </div>
+              </div>
+
+              <!-- Digital Footprint & Burst Toggles -->
+              <div class="toggle-grid">
+                <label class="toggle-item">
+                  <input type="checkbox" id="toggle-new-device">
+                  <span>Unverified New Device</span>
+                </label>
+                <label class="toggle-item">
+                  <input type="checkbox" id="toggle-foreign-ip">
+                  <span>Foreign IP / Proxy</span>
+                </label>
+                <label class="toggle-item">
+                  <input type="checkbox" id="toggle-proxy">
+                  <span>Commercial VPN / Tor</span>
+                </label>
+                <label class="toggle-item">
+                  <input type="checkbox" id="toggle-velocity-burst">
+                  <span>Rapid 5-Min Burst (4+ Txns)</span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" id="btn-score-txn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span>Evaluate Transaction Anomaly</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Decision & Anomaly Analysis -->
+            <div class="card result-card" id="txn-result-panel">
+              <div class="panel-header">
+                <h2>Transaction Decision & Risk Engine</h2>
+                <div id="txn-badge-wrap">
+                  <span class="status-badge badge-green" id="txn-decision-badge">APPROVE</span>
+                </div>
+              </div>
+
+              <!-- Big Score Block -->
+              <div class="decision-banner" id="txn-decision-banner">
+                <div class="decision-main">
+                  <div class="decision-title" id="txn-decision-title">Approved (Standard Behavioral Profile)</div>
+                  <div class="decision-subtitle" id="txn-decision-sub">Transaction verified within normal customer risk envelope.</div>
+                </div>
+                <div class="decision-score-circle">
+                  <span class="score-num" id="txn-score-num">12</span>
+                  <span class="score-den">/ 100</span>
+                </div>
+              </div>
+
+              <!-- Metrics Mini Grid -->
+              <div class="metrics-pill-grid">
+                <div class="metric-pill">
+                  <span class="pill-title">AMOUNT Z-SCORE</span>
+                  <strong id="txn-zscore-val">+0.0σ</strong>
+                </div>
+                <div class="metric-pill">
+                  <span class="pill-title">BASELINE RATIO</span>
+                  <strong id="txn-ratio-val">1.0x</strong>
+                </div>
+                <div class="metric-pill">
+                  <span class="pill-title">GEO SPEED</span>
+                  <strong id="txn-speed-val">0 km/h</strong>
+                </div>
+                <div class="metric-pill">
+                  <span class="pill-title">ISOLATION FOREST</span>
+                  <strong id="txn-iso-val">0.05</strong>
+                </div>
+              </div>
+
+              <!-- Risk Factors Explanation -->
+              <div class="risk-factors-wrap">
+                <h3 class="sub-heading">Contributing Anomaly & Rule Factors:</h3>
+                <div class="risk-factor-list" id="txn-risk-factors">
+                  <div class="risk-factor-row clean">
+                    <span class="rf-badge">NORMAL</span>
+                    <span class="rf-desc">All parameters within baseline variance.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: KILL-CHAIN SIMULATOR (THE UNIFIED DEFENSE) -->
+        <!-- ========================================================= -->
+        <section id="fusion-tab" class="tab-pane">
+          <div class="card killchain-hero-card">
+            <div class="panel-header">
+              <div class="panel-title-wrap">
+                <h2>Cross-Channel Threat Fusion & Kill-Chain Simulator</h2>
+                <p>Experience how FraudSentinel dynamically correlates customer SMS smishing threats with incoming bank transactions to thwart sophisticated multi-stage account takeovers.</p>
+              </div>
+              <div class="hero-actions">
+                <button class="btn btn-primary" id="btn-run-killchain-demo">
+                  <span>▶ Run Complete Attack Walkthrough</span>
+                </button>
+                <button class="btn btn-outline" id="btn-reset-killchain">Reset</button>
+              </div>
+            </div>
+
+            <!-- 4-Step Interactive Pipeline -->
+            <div class="killchain-steps">
+              <!-- Step 1 -->
+              <div class="kc-step" id="kc-step-1">
+                <div class="step-num">STAGE 1</div>
+                <div class="step-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="step-content">
+                  <h4>Smishing Attack Sent</h4>
+                  <p>Attacker sends fraudulent KYC suspension text with link to Alice.</p>
+                  <div class="step-badge" id="kc-badge-1">PENDING</div>
+                </div>
+              </div>
+
+              <!-- Connector 1 -->
+              <div class="kc-arrow">➔</div>
+
+              <!-- Step 2 -->
+              <div class="kc-step" id="kc-step-2">
+                <div class="step-num">STAGE 2</div>
+                <div class="step-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="step-content">
+                  <h4>NLP Threat Interception</h4>
+                  <p>FraudSentinel flags 95/100 risk and activates 90m threat window on Alice's a/c.</p>
+                  <div class="step-badge" id="kc-badge-2">STANDBY</div>
+                </div>
+              </div>
+
+              <!-- Connector 2 -->
+              <div class="kc-arrow">➔</div>
+
+              <!-- Step 3 -->
+              <div class="kc-step" id="kc-step-3">
+                <div class="step-num">STAGE 3</div>
+                <div class="step-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                </div>
+                <div class="step-content">
+                  <h4>Unauthorized Wire Attempt</h4>
+                  <p>Attacker attempts $3,400 wire from London IP 14 mins later.</p>
+                  <div class="step-badge" id="kc-badge-3">STANDBY</div>
+                </div>
+              </div>
+
+              <!-- Connector 3 -->
+              <div class="kc-arrow">➔</div>
+
+              <!-- Step 4 -->
+              <div class="kc-step" id="kc-step-4">
+                <div class="step-num">STAGE 4</div>
+                <div class="step-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <div class="step-content">
+                  <h4>Cross-Channel Fusion Defense</h4>
+                  <p>Combined score reaches 97/100 -> Instant Emergency Account Freeze!</p>
+                  <div class="step-badge" id="kc-badge-4">STANDBY</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparison Box: Without vs With Cross-Channel Fusion -->
+            <div class="comparison-grid">
+              <div class="comp-card isolated-defense">
+                <div class="comp-header">
+                  <span class="comp-tag">TRADITIONAL SILOED SYSTEM</span>
+                  <h3>Without Cross-Channel Correlation</h3>
+                </div>
+                <p class="comp-desc">The bank's transaction system has no knowledge that the customer just received an active smishing phishing scam 14 minutes ago.</p>
+                <div class="comp-result danger-bg">
+                  <div class="comp-score">Txn Risk: 58 / 100</div>
+                  <div class="comp-action">Result: <strong>Triggers SMS OTP Challenge</strong> (Which attacker intercepts from the compromised phishing session!)</div>
+                  <div class="comp-verdict">❌ $3,400 STOLEN (FRAUD SUCCEEDS)</div>
+                </div>
+              </div>
+
+              <div class="comp-card unified-defense">
+                <div class="comp-header">
+                  <span class="comp-tag tag-green">FRAUDSENTINEL AI</span>
+                  <h3>With Unified Cross-Channel Threat Fusion</h3>
+                </div>
+                <p class="comp-desc">FraudSentinel correlates Alice's high-risk smishing window (+35 boost) with the anomalous overseas transaction.</p>
+                <div class="comp-result success-bg">
+                  <div class="comp-score">Unified Risk: 97 / 100</div>
+                  <div class="comp-action">Result: <strong>DECLINE & EMERGENCY FREEZE</strong> (Bypasses weak SMS OTP, locks account, alerts customer via app push)</div>
+                  <div class="comp-verdict">🛡️ $3,400 SAVED (ATTACK INTERCEPTED)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Interactive Step Console Output -->
+            <div class="killchain-console">
+              <div class="console-header">
+                <span>SIMULATION TELEMETRY LOG</span>
+                <span class="console-live-tag">READY</span>
+              </div>
+              <pre class="console-body" id="killchain-console-log">> Click "Run Complete Attack Walkthrough" to execute the interactive scenario step-by-step.</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 5: AI PERFORMANCE & RULES -->
+        <!-- ========================================================= -->
+        <section id="metrics-tab" class="tab-pane">
+          <div class="two-col-layout">
+            <!-- Left: Model Metrics & Confusion Matrix -->
+            <div class="card">
+              <div class="panel-header">
+                <h2>AI Models & Benchmark Analytics</h2>
+              </div>
+
+              <div class="model-stats-block">
+                <h3 class="sub-heading">SMS Smishing Classifier (NLP + TF-IDF)</h3>
+                <div class="metrics-pill-grid">
+                  <div class="metric-pill">
+                    <span class="pill-title">ACCURACY</span>
+                    <strong id="metric-sms-acc">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">PRECISION</span>
+                    <strong id="metric-sms-prec">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">RECALL</span>
+                    <strong id="metric-sms-rec">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">ROC-AUC</span>
+                    <strong id="metric-sms-auc">1.000</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="model-stats-block mt-md">
+                <h3 class="sub-heading">Bank Transaction Engine (Isolation Forest + RF)</h3>
+                <div class="metrics-pill-grid">
+                  <div class="metric-pill">
+                    <span class="pill-title">ACCURACY</span>
+                    <strong id="metric-txn-acc">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">PRECISION</span>
+                    <strong id="metric-txn-prec">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">RECALL</span>
+                    <strong id="metric-txn-rec">100.0%</strong>
+                  </div>
+                  <div class="metric-pill">
+                    <span class="pill-title">ROC-AUC</span>
+                    <strong id="metric-txn-auc">1.000</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Feature Importance Chart Container -->
+              <div class="mt-md">
+                <h3 class="sub-heading">Feature Contribution Weights</h3>
+                <div class="chart-container" style="position: relative; height:240px;">
+                  <canvas id="featureImportanceChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Admin Rules & Threshold Configurator -->
+            <div class="card">
+              <div class="panel-header">
+                <h2>Policy & Threshold Configuration</h2>
+                <span class="status-badge badge-green">LIVE ENFORCEMENT</span>
+              </div>
+
+              <div class="form-group">
+                <label>Impossible Geo-Velocity Cutoff (km/h):</label>
+                <div class="slider-header">
+                  <span class="slider-badge" id="rule-speed-badge">800 km/h</span>
+                </div>
+                <input type="range" id="rule-speed-range" min="300" max="1500" step="50" value="800" class="form-range">
+              </div>
+
+              <div class="form-group">
+                <label>Amount Z-Score Alert Cutoff:</label>
+                <div class="slider-header">
+                  <span class="slider-badge" id="rule-zscore-badge">+3.5σ</span>
+                </div>
+                <input type="range" id="rule-zscore-range" min="2.0" max="6.0" step="0.5" value="3.5" class="form-range">
+              </div>
+
+              <div class="form-group">
+                <label>Active Smishing Threat Decay Half-Life:</label>
+                <div class="slider-header">
+                  <span class="slider-badge" id="rule-halflife-badge">45 mins</span>
+                </div>
+                <input type="range" id="rule-halflife-range" min="15" max="180" step="15" value="45" class="form-range">
+              </div>
+
+              <div class="form-group">
+                <label>Decline & Freeze Risk Score Threshold:</label>
+                <div class="slider-header">
+                  <span class="slider-badge" id="rule-freeze-badge">80 / 100</span>
+                </div>
+                <input type="range" id="rule-freeze-range" min="70" max="95" step="5" value="80" class="form-range">
+              </div>
+
+              <div class="form-actions mt-md">
+                <button class="btn btn-primary" id="btn-save-rules">Save Active Security Policy</button>
+                <button class="btn btn-outline" id="btn-default-rules">Reset Defaults</button>
+              </div>
+
+              <div class="policy-summary-box mt-md">
+                <h4>Active Policy Action Mapping:</h4>
+                <ul class="policy-list">
+                  <li><strong>0 - 34 pts:</strong> <span class="tag-green">APPROVE</span> - Immediate standard clearance.</li>
+                  <li><strong>35 - 54 pts:</strong> <span class="tag-blue">FLAG FOR MONITORING</span> - Low-priority background telemetry.</li>
+                  <li><strong>55 - 79 pts:</strong> <span class="tag-amber">STEP-UP 2FA</span> - In-app push / biometric challenge required.</li>
+                  <li><strong>80 - 100 pts:</strong> <span class="tag-red">DECLINE & FREEZE</span> - Instant hard stop, freeze card, notify SOC.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

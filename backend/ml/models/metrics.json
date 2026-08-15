@@ -1,0 +1,72 @@
+{
+  "sms_engine": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        488,
+        0
+      ],
+      [
+        0,
+        262
+      ]
+    ],
+    "test_samples": 750,
+    "model_type": "TF-IDF N-Gram Vectorizer + Logistic Regression + Lexical Heuristics"
+  },
+  "transaction_engine": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0,
+    "roc_auc": 1.0,
+    "confusion_matrix": [
+      [
+        1000,
+        0
+      ],
+      [
+        0,
+        250
+      ]
+    ],
+    "test_samples": 1250,
+    "model_type": "Isolation Forest (Anomaly) + Random Forest (Supervised) + Geo-Velocity Rule Engine"
+  },
+  "feature_importance_ranking": [
+    {
+      "feature": "Geo-Velocity / Impossible Speed",
+      "weight": 0.28,
+      "type": "Behavioral"
+    },
+    {
+      "feature": "Amount Z-Score vs Baseline",
+      "weight": 0.24,
+      "type": "Statistical"
+    },
+    {
+      "feature": "Rolling 5m/1h Transaction Burst",
+      "weight": 0.18,
+      "type": "Velocity"
+    },
+    {
+      "feature": "MCC High Risk Weight",
+      "weight": 0.12,
+      "type": "Merchant"
+    },
+    {
+      "feature": "New Device / Proxy Fingerprint",
+      "weight": 0.1,
+      "type": "Environmental"
+    },
+    {
+      "feature": "Off-Hours ATO Indicator",
+      "weight": 0.08,
+      "type": "Temporal"
+    }
+  ]
+}
